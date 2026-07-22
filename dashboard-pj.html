@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard PJ - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="greeting">
+      <h1>Halo, Sinta! 👋</h1>
+      <p id="todayDate"></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-value">38</div>
+        <div class="stat-label">Jumlah mahasiswa</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-value">3</div>
+        <div class="stat-label">Mata kuliah dikelola</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="stat-value">1</div>
+        <div class="stat-label">Absensi sedang aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i class="fa-solid fa-chart-line"></i></div>
+        <div class="stat-value">87%</div>
+        <div class="stat-label">Rata-rata kehadiran</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>Grafik kehadiran minggu ini</h2></div>
+          <!-- Grafik batang super sederhana, dibuat dari <div> biasa
+               yang tingginya diatur lewat inline style. Ini BUKAN
+               library chart sungguhan, hanya untuk gambaran awal. -->
+          <div class="bar-chart">
+            <div class="bar-col"><div class="bar" style="height:70%;"></div><span class="bar-label">Sen</span></div>
+            <div class="bar-col"><div class="bar" style="height:85%;"></div><span class="bar-label">Sel</span></div>
+            <div class="bar-col"><div class="bar" style="height:60%;"></div><span class="bar-label">Rab</span></div>
+            <div class="bar-col"><div class="bar" style="height:90%;"></div><span class="bar-label">Kam</span></div>
+            <div class="bar-col"><div class="bar" style="height:75%;"></div><span class="bar-label">Jum</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Daftar mahasiswa</h2>
+            <a href="daftar-mahasiswa.html?role=pj">Lihat semua</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Nama</th><th>NIM</th><th>Kehadiran</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Raka Aditya</td><td>2211523001</td><td>92%</td><td><span class="badge badge-success">Aktif</span></td></tr>
+                <tr><td>Dewi Lestari</td><td>2211523002</td><td>88%</td><td><span class="badge badge-success">Aktif</span></td></tr>
+                <tr><td>Fajar Nugraha</td><td>2211523003</td><td>65%</td><td><span class="badge badge-warning">Perhatian</span></td></tr>
+                <tr><td>Putri Amelia</td><td>2211523004</td><td>95%</td><td><span class="badge badge-success">Aktif</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>Deadline minggu ini</h2></div>
+          <div class="announcement-item">
+            <div class="announcement-dot"></div>
+            <div class="announcement-info"><h3>Tutup absensi Basis Data</h3><p>Jumat, 24 Juli 2026</p></div>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-dot"></div>
+            <div class="announcement-info"><h3>Batas kumpul nilai UTS</h3><p>Senin, 27 Juli 2026</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Quick action</h2></div>
+          <div class="quick-menu">
+            <a href="pengumuman.html?role=pj" class="quick-menu-item"><i class="fa-solid fa-bullhorn"></i> Buat pengumuman</a>
+            <a href="absensi.html?role=pj" class="quick-menu-item"><i class="fa-solid fa-clipboard-check"></i> Buka absensi</a>
+            <a href="materi.html?role=pj" class="quick-menu-item"><i class="fa-solid fa-book"></i> Unggah materi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+<script>
+  tampilkanTanggalHariIni("todayDate");
+</script>
+</body>
+</html>

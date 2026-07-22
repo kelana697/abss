@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jadwal - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Jadwal kuliah</h1>
+      <p>Lihat jadwal mata kuliah kamu per hari</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="topbar-search" style="max-width:280px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Cari mata kuliah...">
+        </div>
+        <select class="form-group" style="width:auto; padding:10px 14px; border:1px solid var(--border); border-radius:var(--radius); font-family:inherit; font-size:13px;">
+          <option>Semua dosen</option>
+          <option>Pak Andi Wijaya</option>
+          <option>Bu Sinta Rahma</option>
+          <option>Pak Budi Santoso</option>
+        </select>
+      </div>
+
+      <!-- Pilihan hari, klik untuk ganti daftar jadwal di bawahnya -->
+      <div class="day-pills" id="dayPills">
+        <button class="day-pill active" data-hari="senin">Senin</button>
+        <button class="day-pill" data-hari="selasa">Selasa</button>
+        <button class="day-pill" data-hari="rabu">Rabu</button>
+        <button class="day-pill" data-hari="kamis">Kamis</button>
+        <button class="day-pill" data-hari="jumat">Jumat</button>
+      </div>
+
+      <div id="jadwalList">
+        <!-- Diisi otomatis oleh JavaScript di bawah, berdasarkan hari yang dipilih -->
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  // Data dummy jadwal per hari. Nanti data seperti ini akan datang dari
+  // database (tabel jadwal), bukan ditulis langsung di JavaScript.
+  const dataJadwal = {
+    senin: [
+      { jam: "08:00", mk: "Pemrograman Web", info: "Ruang Lab 2 · Pak Andi Wijaya" },
+      { jam: "10:00", mk: "Basis Data", info: "Ruang 301 · Bu Sinta Rahma" }
+    ],
+    selasa: [
+      { jam: "13:00", mk: "Struktur Data", info: "Ruang 205 · Pak Budi Santoso" }
+    ],
+    rabu: [
+      { jam: "08:00", mk: "Jaringan Komputer", info: "Ruang 102 · Pak Andi Wijaya" },
+      { jam: "10:00", mk: "Basis Data", info: "Ruang 301 · Bu Sinta Rahma" }
+    ],
+    kamis: [],
+    jumat: [
+      { jam: "09:00", mk: "Kerja Praktik", info: "Online · Bu Sinta Rahma" }
+    ]
+  };
+
+  function tampilkanJadwal(hari) {
+    const list = dataJadwal[hari] || [];
+    const container = document.getElementById("jadwalList");
+
+    if (list.length === 0) {
+      container.innerHTML = '<div class="empty-state"><i class="fa-regular fa-calendar"></i><p>Tidak ada jadwal di hari ini.</p></div>';
+      return;
+    }
+
+    container.innerHTML = list.map(function (item) {
+      return (
+        '<div class="schedule-item">' +
+        '<div class="schedule-time">' + item.jam + '</div>' +
+        '<div class="schedule-info"><h3>' + item.mk + '</h3><p>' + item.info + '</p></div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
+  // Pasang event listener ke setiap tombol hari
+  document.querySelectorAll(".day-pill").forEach(function (tombol) {
+    tombol.addEventListener("click", function () {
+      document.querySelectorAll(".day-pill").forEach(function (t) { t.classList.remove("active"); });
+      tombol.classList.add("active");
+      tampilkanJadwal(tombol.getAttribute("data-hari"));
+    });
+  });
+
+  // Tampilkan jadwal hari Senin saat halaman pertama kali dibuka
+  tampilkanJadwal("senin");
+</script>
+</body>
+</html>

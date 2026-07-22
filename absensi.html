@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absensi - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Absensi</h1>
+      <p>Lakukan absen untuk kelas yang sedang berlangsung</p>
+    </div>
+
+    <div class="card">
+      <div class="attendance-status-card">
+        <div>
+          <h2 style="font-size:16px; font-weight:600; margin-bottom:4px;">Pemrograman Web</h2>
+          <p style="font-size:13px; color:var(--text-muted);">Sesi berlangsung 08:00 - 09:40 · <span id="statusText" class="badge badge-warning">Belum absen</span></p>
+        </div>
+        <button class="btn btn-primary" id="absenBtn"><i class="fa-solid fa-clipboard-check"></i> Absen sekarang</button>
+      </div>
+
+      <!-- Kotak ini SEBENARNYA belum terhubung ke kamera sungguhan.
+           Kita hanya menampilkan kotak abu-abu sebagai simulasi tampilan.
+           Nanti kalau sudah masuk tahap backend, di sinilah tempat kita
+           memasang API kamera browser (navigator.mediaDevices.getUserMedia). -->
+      <div class="camera-preview" id="cameraPreview" style="display:none;">
+        <i class="fa-solid fa-camera"></i>
+        <p>Preview kamera akan tampil di sini</p>
+      </div>
+
+      <div class="location-info" id="locationInfo" style="display:none;">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Lokasi terdeteksi: Kampus A - Gedung FTI (dummy)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Riwayat absensi</h2></div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Tanggal</th><th>Mata kuliah</th><th>Waktu</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>21 Jul 2026</td><td>Basis Data</td><td>10:02</td><td><span class="badge badge-success">Hadir</span></td></tr>
+            <tr><td>20 Jul 2026</td><td>Struktur Data</td><td>13:05</td><td><span class="badge badge-success">Hadir</span></td></tr>
+            <tr><td>17 Jul 2026</td><td>Pemrograman Web</td><td>-</td><td><span class="badge badge-danger">Tidak hadir</span></td></tr>
+            <tr><td>16 Jul 2026</td><td>Jaringan Komputer</td><td>08:15</td><td><span class="badge badge-warning">Terlambat</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  // Saat tombol "Absen sekarang" diklik, kita tampilkan kotak preview
+  // kamera & info lokasi (masih dummy), lalu ubah badge status.
+  const absenBtn = document.getElementById("absenBtn");
+  const cameraPreview = document.getElementById("cameraPreview");
+  const locationInfo = document.getElementById("locationInfo");
+  const statusText = document.getElementById("statusText");
+
+  absenBtn.addEventListener("click", function () {
+    cameraPreview.style.display = "flex";
+    locationInfo.style.display = "flex";
+
+    statusText.textContent = "Hadir";
+    statusText.classList.remove("badge-warning");
+    statusText.classList.add("badge-success");
+
+    absenBtn.innerHTML = '<i class="fa-solid fa-check"></i> Sudah absen';
+    absenBtn.disabled = true;
+    absenBtn.style.opacity = "0.6";
+    absenBtn.style.cursor = "not-allowed";
+  });
+</script>
+</body>
+</html>

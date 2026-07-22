@@ -1,0 +1,104 @@
+/* =========================================================
+   LOGIN.CSS
+   Style khusus untuk login.html, register.html, pilih-role.html
+   Halaman ini TIDAK pakai sidebar, jadi layout-nya beda sendiri:
+   satu card di tengah layar.
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.auth-logo i { font-size: 28px; color: var(--primary); }
+.auth-logo span { font-size: 20px; font-weight: 600; }
+
+.auth-card h1 { font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 6px; }
+.auth-card > p.auth-subtitle { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 28px; }
+
+.auth-footer-link { text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 20px; }
+.auth-footer-link a { color: var(--primary); font-weight: 500; text-decoration: none; }
+.auth-footer-link a:hover { text-decoration: underline; }
+
+.auth-error {
+  background-color: var(--danger-light);
+  color: var(--danger);
+  font-size: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  display: none;
+}
+
+.auth-error.show { display: block; }
+
+/* ===== HALAMAN PILIH ROLE ===== */
+.role-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 32px;
+}
+
+.role-header { text-align: center; }
+.role-header h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.role-header p { font-size: 14px; color: var(--text-muted); }
+
+.role-options {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.role-card {
+  width: 220px;
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  text-decoration: none;
+  color: var(--text-dark);
+}
+
+.role-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+
+.role-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin: 0 auto 16px;
+}
+
+.role-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.role-card p { font-size: 12px; color: var(--text-muted); }

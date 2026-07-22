@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Profil</h1>
+      <p>Kelola informasi akun kamu</p>
+    </div>
+
+    <div class="card">
+      <div class="profile-header">
+        <div class="profile-avatar-lg" id="profileAvatar">RA</div>
+        <div>
+          <h2 id="profileName">Raka Aditya</h2>
+          <p id="profileMeta">NIM 2211523001 · Teknik Informatika</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="stat-value">92%</div>
+        <div class="stat-label">Kehadiran</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-check"></i></div>
+        <div class="stat-value">18</div>
+        <div class="stat-label">Tugas selesai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-value">6</div>
+        <div class="stat-label">Mata kuliah aktif</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Edit profil</h2></div>
+      <form id="profileForm">
+        <div class="form-group"><label for="nama">Nama lengkap</label><input type="text" id="nama" value="Raka Aditya"></div>
+        <div class="form-group"><label for="email">Email</label><input type="email" id="email" value="raka.aditya@kampus.ac.id"></div>
+        <div class="form-group"><label for="password">Password baru (opsional)</label><input type="password" id="password" placeholder="Kosongkan jika tidak diganti"></div>
+        <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  // Sesuaikan info profil dengan role yang sedang aktif, supaya
+  // halaman ini terasa konsisten baik dibuka dari sisi mahasiswa
+  // maupun PJ.
+  if (getActiveRole() === "pj") {
+    document.getElementById("profileAvatar").textContent = "SR";
+    document.getElementById("profileName").textContent = "Sinta Rahma";
+    document.getElementById("profileMeta").textContent = "Penanggung Jawab · Teknik Informatika";
+    document.getElementById("nama").value = "Sinta Rahma";
+    document.getElementById("email").value = "sinta.rahma@kampus.ac.id";
+  }
+
+  document.getElementById("profileForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    alert("Profil berhasil disimpan (dummy).");
+  });
+</script>
+</body>
+</html>

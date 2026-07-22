@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilih Role - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="role-page">
+  <div class="role-header">
+    <h1>Masuk sebagai siapa?</h1>
+    <p>Pilih role kamu untuk melanjutkan ke dashboard</p>
+  </div>
+
+  <!-- Di project sungguhan nanti, role ini akan otomatis diketahui dari
+       data akun di database (bukan dipilih manual seperti ini). Untuk
+       sekarang, karena belum ada backend, kita buat halaman pilih role
+       supaya kamu bisa melihat 2 tampilan dashboard yang berbeda. -->
+  <div class="role-options">
+    <a class="role-card" href="dashboard-mahasiswa.html?role=mahasiswa">
+      <div class="role-icon"><i class="fa-solid fa-user-graduate"></i></div>
+      <h3>Mahasiswa</h3>
+      <p>Lihat jadwal, tugas, dan absensi</p>
+    </a>
+
+    <a class="role-card" href="dashboard-pj.html?role=pj">
+      <div class="role-icon"><i class="fa-solid fa-user-tie"></i></div>
+      <h3>Penanggung Jawab</h3>
+      <p>Kelola kelas dan pantau kehadiran</p>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Mahasiswa - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <!-- Sidebar KOSONG di sini, nanti diisi otomatis oleh js/components.js -->
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+
+    <!-- Topbar juga kosong, diisi otomatis -->
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="greeting">
+      <h1>Halo, Raka! 👋</h1>
+      <p id="todayDate"></p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="stat-value">92%</div>
+        <div class="stat-label">Persentase kehadiran</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber"><i class="fa-solid fa-list-check"></i></div>
+        <div class="stat-value">4</div>
+        <div class="stat-label">Tugas aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon red"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="stat-value">2</div>
+        <div class="stat-label">Pengumuman baru</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-book"></i></div>
+        <div class="stat-value">6</div>
+        <div class="stat-label">Mata kuliah semester ini</div>
+      </div>
+    </div>
+
+    <div class="content-grid">
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <h2>Jadwal hari ini</h2>
+            <a href="jadwal.html?role=mahasiswa">Lihat semua</a>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">08:00</div>
+            <div class="schedule-info"><h3>Pemrograman Web</h3><p>Ruang Lab 2 &middot; Pak Andi Wijaya</p></div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">10:00</div>
+            <div class="schedule-info"><h3>Basis Data</h3><p>Ruang 301 &middot; Bu Sinta Rahma</p></div>
+          </div>
+          <div class="schedule-item">
+            <div class="schedule-time">13:00</div>
+            <div class="schedule-info"><h3>Struktur Data</h3><p>Ruang 205 &middot; Pak Budi Santoso</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Deadline tugas</h2>
+            <a href="tugas.html?role=mahasiswa">Lihat semua</a>
+          </div>
+          <div class="task-card" style="box-shadow:none; padding:14px 0; border-bottom:1px solid var(--border);">
+            <div class="task-top"><h3>Laporan Praktikum Basis Data</h3><span class="badge badge-danger">Besok</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:40%;"></div></div>
+          </div>
+          <div class="task-card" style="box-shadow:none; padding:14px 0; border-bottom:1px solid var(--border);">
+            <div class="task-top"><h3>Tugas UI/UX - Wireframe</h3><span class="badge badge-warning">3 hari lagi</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+          </div>
+          <div class="task-card" style="box-shadow:none; padding:14px 0;">
+            <div class="task-top"><h3>Kuis Struktur Data</h3><span class="badge badge-warning">5 hari lagi</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:10%;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header"><h2>Kehadiran semester ini</h2></div>
+          <div class="attendance-ring"><div class="attendance-ring-inner"><strong>92%</strong><span>Hadir</span></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Pengumuman</h2>
+            <a href="pengumuman.html?role=mahasiswa">Lihat semua</a>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-dot"></div>
+            <div class="announcement-info"><h3>Perubahan jadwal Basis Data</h3><p>Dipindah ke hari Kamis, 10:00 WIB</p></div>
+          </div>
+          <div class="announcement-item">
+            <div class="announcement-dot"></div>
+            <div class="announcement-info"><h3>Libur nasional minggu depan</h3><p>Perkuliahan diliburkan tanggal 28 Juli</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Menu cepat</h2></div>
+          <div class="quick-menu">
+            <a href="absensi.html?role=mahasiswa" class="quick-menu-item"><i class="fa-solid fa-clipboard-check"></i> Absen</a>
+            <a href="tugas.html?role=mahasiswa" class="quick-menu-item"><i class="fa-solid fa-upload"></i> Kumpul tugas</a>
+            <a href="chat.html?role=mahasiswa" class="quick-menu-item"><i class="fa-solid fa-comment-dots"></i> Chat</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h2>Aktivitas terbaru</h2></div>
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-check"></i></div>
+            <div class="activity-info"><p>Kamu mengumpulkan tugas <strong>Wireframe</strong></p><span>2 jam lalu</span></div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div class="activity-info"><p>Kamu absen di kelas <strong>Pemrograman Web</strong></p><span>Kemarin, 08:05</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+<script>
+  // Panggil fungsi dari script.js untuk menampilkan tanggal hari ini
+  tampilkanTanggalHariIni("todayDate");
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>ClassSync</span>
+    </div>
+
+    <h1>Masuk ke akun kamu</h1>
+    <p class="auth-subtitle">Sistem manajemen kelas untuk mahasiswa</p>
+
+    <!-- Pesan error, disembunyikan secara default lewat CSS (lihat class "auth-error") -->
+    <div class="auth-error" id="loginError">Email atau password belum diisi.</div>
+
+    <!-- id="loginForm" dipakai JavaScript di bawah untuk "menangkap" saat form disubmit -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@kampus.ac.id">
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+
+    <p class="auth-footer-link">
+      Belum punya akun? <a href="register.html">Daftar di sini</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  // ===== CATATAN UNTUK PEMULA =====
+  // Karena kita BELUM punya backend/database, form ini tidak benar-benar
+  // memeriksa email & password ke server manapun. Kita hanya:
+  // 1. Mencegah form melakukan reload halaman (biasanya itu perilaku default <form>)
+  // 2. Mengecek apakah kedua kolom sudah diisi (validasi sangat sederhana)
+  // 3. Kalau sudah diisi, pindahkan user ke halaman "pilih-role.html"
+  //
+  // Nanti setelah ada backend sungguhan, bagian ini akan diganti dengan
+  // fetch()/axios ke API login, dan baru redirect kalau responsnya sukses.
+
+  const loginForm = document.getElementById("loginForm");
+  const loginError = document.getElementById("loginError");
+
+  loginForm.addEventListener("submit", function (event) {
+    event.preventDefault(); // mencegah form reload halaman
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (email === "" || password === "") {
+      loginError.classList.add("show");
+      return;
+    }
+
+    loginError.classList.remove("show");
+    window.location.href = "pilih-role.html";
+  });
+</script>
+
+</body>
+</html>

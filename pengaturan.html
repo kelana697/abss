@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Pengaturan</h1>
+      <p>Atur preferensi akun dan notifikasi kamu</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Notifikasi</h2></div>
+
+      <div class="toggle-row">
+        <div><h3>Notifikasi email</h3><p>Dapatkan pengumuman lewat email</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><h3>Notifikasi push</h3><p>Tampilkan notifikasi di browser</p></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div><h3>Pengingat deadline tugas</h3><p>Ingatkan 1 hari sebelum deadline</p></div>
+        <label class="switch"><input type="checkbox"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Keamanan</h2></div>
+      <form id="settingsForm">
+        <div class="form-group"><label for="passLama">Password lama</label><input type="password" id="passLama"></div>
+        <div class="form-group"><label for="passBaru">Password baru</label><input type="password" id="passBaru"></div>
+        <button type="submit" class="btn btn-primary">Perbarui password</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  document.getElementById("settingsForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    alert("Pengaturan berhasil disimpan (dummy).");
+  });
+</script>
+</body>
+</html>

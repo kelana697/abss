@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Mahasiswa - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Daftar mahasiswa</h1>
+      <p>Seluruh mahasiswa yang kamu bimbing</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="topbar-search" style="max-width:280px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" placeholder="Cari nama atau NIM...">
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Nama</th><th>NIM</th><th>Kehadiran</th><th>Tugas selesai</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Raka Aditya</td><td>2211523001</td><td>92%</td><td>18/20</td><td><span class="badge badge-success">Aktif</span></td></tr>
+            <tr><td>Dewi Lestari</td><td>2211523002</td><td>88%</td><td>17/20</td><td><span class="badge badge-success">Aktif</span></td></tr>
+            <tr><td>Fajar Nugraha</td><td>2211523003</td><td>65%</td><td>12/20</td><td><span class="badge badge-warning">Perhatian</span></td></tr>
+            <tr><td>Putri Amelia</td><td>2211523004</td><td>95%</td><td>20/20</td><td><span class="badge badge-success">Aktif</span></td></tr>
+            <tr><td>Guntur Prasetyo</td><td>2211523005</td><td>58%</td><td>10/20</td><td><span class="badge badge-danger">Bermasalah</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+</body>
+</html>

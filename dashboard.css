@@ -1,0 +1,357 @@
+/* =========================================================
+   DASHBOARD.CSS
+   Style untuk isi dashboard & halaman fitur (jadwal, tugas,
+   absensi, chat, dll). Style dasar (sidebar, topbar, card,
+   tombol) sudah ada di style.css, di sini kita lanjutkan
+   yang lebih spesifik.
+   ========================================================= */
+
+.greeting h1 { font-size: 24px; font-weight: 600; margin-bottom: 4px; }
+.greeting p { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+
+/* ===== STATISTIK ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.stat-icon.blue { background-color: var(--primary-light); color: var(--primary); }
+.stat-icon.green { background-color: var(--accent-light); color: var(--accent); }
+.stat-icon.amber { background-color: var(--warning-light); color: var(--warning); }
+.stat-icon.red { background-color: var(--danger-light); color: var(--danger); }
+
+.stat-value { font-size: 24px; font-weight: 700; }
+.stat-label { font-size: 13px; color: var(--text-muted); }
+
+@media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .stats-grid { grid-template-columns: 1fr; } }
+
+/* ===== GRID 2 KOLOM ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+/* ===== JADWAL ===== */
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-item:last-child { border-bottom: none; padding-bottom: 0; }
+.schedule-time { width: 60px; font-size: 13px; font-weight: 600; color: var(--primary); flex-shrink: 0; }
+.schedule-info h3 { font-size: 14px; font-weight: 500; }
+.schedule-info p { font-size: 12px; color: var(--text-muted); }
+
+.day-pills { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+
+.day-pill {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background-color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.day-pill.active { background-color: var(--primary); color: var(--secondary); border-color: var(--primary); }
+
+/* ===== TUGAS ===== */
+.filter-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+
+.filter-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.filter-tab.active { background-color: var(--primary-light); color: var(--primary); border-color: var(--primary-light); }
+
+.task-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 900px) { .task-grid { grid-template-columns: 1fr; } }
+
+.task-card {
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.task-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; gap: 8px; }
+.task-top h3 { font-size: 14px; font-weight: 600; }
+.task-course { font-size: 12px; color: var(--text-muted); margin-bottom: 14px; }
+
+.progress-bar { height: 6px; background-color: var(--bg); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; background-color: var(--accent); border-radius: 4px; }
+.progress-label { font-size: 11px; color: var(--text-muted); }
+
+/* ===== PENGUMUMAN ===== */
+.announcement-item { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.announcement-item:last-child { border-bottom: none; padding-bottom: 0; }
+.announcement-dot { width: 8px; height: 8px; border-radius: 50%; background-color: var(--primary); margin-top: 6px; flex-shrink: 0; }
+.announcement-info h3 { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+.announcement-info p { font-size: 12px; color: var(--text-muted); }
+.announcement-info span { font-size: 11px; color: var(--text-muted); }
+
+/* ===== QUICK MENU / QUICK ACTION ===== */
+.quick-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.quick-menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 12px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.quick-menu-item:hover { background-color: var(--primary-light); color: var(--primary); }
+.quick-menu-item i { font-size: 18px; color: var(--primary); }
+
+/* ===== KEHADIRAN (RING) ===== */
+.attendance-ring {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0% 92%, var(--border) 92% 100%);
+  display: flex; align-items: center; justify-content: center;
+  margin: 8px auto 4px;
+}
+
+.attendance-ring-inner {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  background-color: var(--secondary);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+
+.attendance-ring-inner strong { font-size: 20px; }
+.attendance-ring-inner span { font-size: 11px; color: var(--text-muted); }
+
+/* ===== GRAFIK BATANG SEDERHANA (dashboard PJ) ===== */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  height: 140px;
+  padding-top: 10px;
+}
+
+.bar-chart .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; justify-content: flex-end; }
+.bar-chart .bar { width: 100%; max-width: 28px; background-color: var(--primary); border-radius: 6px 6px 0 0; }
+.bar-chart .bar-label { font-size: 11px; color: var(--text-muted); }
+
+/* ===== AKTIVITAS TERBARU ===== */
+.activity-item { display: flex; gap: 12px; padding: 10px 0; }
+.activity-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  background-color: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--primary); flex-shrink: 0;
+}
+.activity-info p { font-size: 13px; }
+.activity-info span { font-size: 11px; color: var(--text-muted); }
+
+/* ===== ABSENSI ===== */
+.attendance-status-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.camera-preview {
+  height: 220px;
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.camera-preview i { font-size: 32px; }
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.location-info i { color: var(--accent); }
+
+/* ===== MATERI ===== */
+.materi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (max-width: 900px) { .materi-grid { grid-template-columns: 1fr; } }
+
+.materi-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.materi-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.materi-info { flex: 1; min-width: 0; }
+.materi-info h3 { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.materi-info p { font-size: 12px; color: var(--text-muted); }
+
+.materi-download {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.materi-download:hover { background-color: var(--primary-light); color: var(--primary); }
+
+/* ===== CHAT ===== */
+.chat-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 0;
+  background-color: var(--secondary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  height: calc(100vh - 180px);
+  min-height: 480px;
+}
+
+@media (max-width: 900px) {
+  .chat-layout { grid-template-columns: 1fr; height: auto; }
+  .chat-room-list { display: none; }
+}
+
+.chat-room-list { border-right: 1px solid var(--border); overflow-y: auto; }
+.chat-room-search { padding: 16px; border-bottom: 1px solid var(--border); }
+
+.chat-room-item {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-room-item:hover, .chat-room-item.active { background-color: var(--primary-light); }
+.chat-room-item .user-avatar { width: 40px; height: 40px; }
+.chat-room-info { flex: 1; min-width: 0; }
+.chat-room-info h3 { font-size: 13px; font-weight: 500; }
+.chat-room-info p { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chat-window { display: flex; flex-direction: column; }
+.chat-window-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.chat-window-header h3 { font-size: 14px; font-weight: 600; }
+.chat-window-header span { font-size: 12px; color: var(--accent); }
+
+.chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+.chat-bubble { max-width: 70%; padding: 10px 14px; border-radius: var(--radius); font-size: 13px; line-height: 1.5; }
+.chat-bubble.received { background-color: var(--bg); align-self: flex-start; border-bottom-left-radius: 2px; }
+.chat-bubble.sent { background-color: var(--primary); color: var(--secondary); align-self: flex-end; border-bottom-right-radius: 2px; }
+
+.chat-input-area { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--border); }
+
+.chat-input-area input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.chat-icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-icon-btn.send { background-color: var(--primary); color: var(--secondary); }
+
+/* ===== PROFIL ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-lg {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: var(--secondary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 700;
+  flex-shrink: 0;
+}
+
+.profile-header h2 { font-size: 18px; font-weight: 600; }
+.profile-header p { font-size: 13px; color: var(--text-muted); }

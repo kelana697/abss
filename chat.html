@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Chat</h1>
+      <p>Diskusi dengan dosen dan teman sekelas</p>
+    </div>
+
+    <div class="chat-layout">
+      <div class="chat-room-list">
+        <div class="chat-room-search">
+          <div class="topbar-search" style="max-width:none;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Cari percakapan...">
+          </div>
+        </div>
+
+        <!-- data-nama dipakai JavaScript untuk mengganti judul chat window
+             saat salah satu room ini diklik -->
+        <div class="chat-room-item active" data-nama="Kelas Pemrograman Web">
+          <div class="user-avatar">PW</div>
+          <div class="chat-room-info"><h3>Kelas Pemrograman Web</h3><p>Pak Andi: Jangan lupa kumpul tugas ya</p></div>
+        </div>
+        <div class="chat-room-item" data-nama="Bu Sinta Rahma">
+          <div class="user-avatar">SR</div>
+          <div class="chat-room-info"><h3>Bu Sinta Rahma</h3><p>Baik, terima kasih infonya</p></div>
+        </div>
+        <div class="chat-room-item" data-nama="Kelompok Tugas UI/UX">
+          <div class="user-avatar">TX</div>
+          <div class="chat-room-info"><h3>Kelompok Tugas UI/UX</h3><p>Dewi: Filenya sudah aku upload</p></div>
+        </div>
+      </div>
+
+      <div class="chat-window">
+        <div class="chat-window-header">
+          <div class="user-avatar">PW</div>
+          <div>
+            <h3 id="chatTitle">Kelas Pemrograman Web</h3>
+            <span>Online</span>
+          </div>
+        </div>
+
+        <div class="chat-messages">
+          <div class="chat-bubble received">Halo semua, jangan lupa kumpul tugas wireframe sebelum hari Jumat ya.</div>
+          <div class="chat-bubble sent">Baik pak, akan saya kumpulkan malam ini.</div>
+          <div class="chat-bubble received">Oke, ditunggu.</div>
+        </div>
+
+        <div class="chat-input-area">
+          <button class="chat-icon-btn" title="Upload file"><i class="fa-solid fa-paperclip"></i></button>
+          <input type="text" placeholder="Tulis pesan...">
+          <button class="chat-icon-btn send" title="Kirim"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script>
+  // Ketika salah satu room di sidebar chat diklik, ganti judul chat window
+  // sesuai nama room tersebut. Ini contoh sederhana "event delegation":
+  // kita bisa juga pasang listener satu-satu, tapi supaya lebih ringkas
+  // kita loop semua elemen ".chat-room-item".
+  document.querySelectorAll(".chat-room-item").forEach(function (room) {
+    room.addEventListener("click", function () {
+      document.querySelectorAll(".chat-room-item").forEach(function (r) { r.classList.remove("active"); });
+      room.classList.add("active");
+      document.getElementById("chatTitle").textContent = room.getAttribute("data-nama");
+    });
+  });
+</script>
+</body>
+</html>

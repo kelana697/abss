@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas - ClassSync</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar-container"></aside>
+
+  <main class="main-content">
+    <div class="topbar" id="topbar-container"></div>
+
+    <div class="page-header">
+      <h1>Tugas</h1>
+      <p>Pantau status dan deadline semua tugas kamu</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="semua">Semua</button>
+      <button class="filter-tab" data-filter="belum">Belum selesai</button>
+      <button class="filter-tab" data-filter="selesai">Selesai</button>
+    </div>
+
+    <div class="task-grid">
+      <div class="task-card" data-status="belum">
+        <div class="task-top"><h3>Laporan Praktikum Basis Data</h3><span class="badge badge-danger">Besok</span></div>
+        <p class="task-course">Basis Data · Bu Sinta Rahma</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:40%;"></div></div>
+        <p class="progress-label">Progress 40%</p>
+      </div>
+
+      <div class="task-card" data-status="belum">
+        <div class="task-top"><h3>Tugas UI/UX - Wireframe</h3><span class="badge badge-warning">3 hari lagi</span></div>
+        <p class="task-course">Pemrograman Web · Pak Andi Wijaya</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:75%;"></div></div>
+        <p class="progress-label">Progress 75%</p>
+      </div>
+
+      <div class="task-card" data-status="belum">
+        <div class="task-top"><h3>Kuis Struktur Data</h3><span class="badge badge-warning">5 hari lagi</span></div>
+        <p class="task-course">Struktur Data · Pak Budi Santoso</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:10%;"></div></div>
+        <p class="progress-label">Progress 10%</p>
+      </div>
+
+      <div class="task-card" data-status="selesai">
+        <div class="task-top"><h3>Tugas Jaringan Komputer</h3><span class="badge badge-success">Selesai</span></div>
+        <p class="task-course">Jaringan Komputer · Pak Andi Wijaya</p>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+        <p class="progress-label">Progress 100%</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/script.js"></script>
+<script>
+  // Fungsi aktifkanFilter berasal dari js/script.js, dipakai ulang di sini
+  // supaya kita tidak menulis logika filter yang sama berkali-kali.
+  aktifkanFilter(".filter-tab", ".task-card");
+</script>
+</body>
+</html>
